@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张瑜，生日快乐！</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffd1d1, #ffe0f0, #e0d1ff, #d1ecff);
+  background-size: 400% 400%;
+  animation: bgShift 12s ease infinite;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+@keyframes bgShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Floating decorations */
+.floats { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.floats span {
+  position: absolute;
+  display: block;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+  font-size: 24px;
+}
+@keyframes floatUp {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0.7; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Main container */
+.container { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 20px; }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 50px 20px 30px;
+  position: relative;
+}
+
+.hero .cake {
+  font-size: 80px;
+  animation: bounce 1s ease infinite alternate;
+  display: inline-block;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-15px); }
+}
+
+.hero h1 {
+  font-size: clamp(28px, 6vw, 46px);
+  color: #ff4d6d;
+  margin: 10px 0;
+  text-shadow: 2px 2px 0 #ffd1d1;
+}
+
+.hero .subtitle {
+  font-size: 18px;
+  color: #888;
+  margin-top: 5px;
+}
+
+/* Countdown */
+.countdown-section {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px 20px;
+  margin: 20px 0;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(255,77,109,0.15);
+}
+
+.countdown-section h2 {
+  color: #ff4d6d;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.countdown .box {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: #fff;
+  border-radius: 16px;
+  padding: 15px 10px;
+  min-width: 70px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(255,77,109,0.3);
+}
+
+.countdown .box .num {
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.countdown .box .label {
+  font-size: 13px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+/* Swipe Gallery */
+.gallery-section {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.gallery-section h2 {
+  color: #ff4d6d;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.gallery {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  aspect-ratio: 4/3;
+  background: #f0f0f0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gallery .slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.gallery .slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: #ccc;
+  background: linear-gradient(135deg, #ffe0ec, #e8d5ff);
+  position: relative;
+}
+
+.gallery .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.gallery .slide .placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #999;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.gallery .slide .placeholder .icon {
+  font-size: 50px;
+}
+
+.gallery .dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gallery .dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  transition: all 0.3s;
+}
+
+.gallery .dot.active {
+  background: #ff4d6d;
+  width: 28px;
+  border-radius: 5px;
+}
+
+.gallery-hint {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+/* Wishes */
+.wishes {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px 25px;
+  margin: 25px 0;
+  box-shadow: 0 8px 32px rgba(255,77,109,0.12);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.wishes::before {
+  content: '💝';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  animation: bounce 1.2s ease infinite alternate;
+}
+
+.wishes h2 {
+  color: #ff4d6d;
+  margin: 10px 0 20px;
+  font-size: 22px;
+}
+
+.wishes .message {
+  font-size: 16px;
+  line-height: 2;
+  color: #555;
+  text-align: left;
+}
+
+.wishes .message .highlight {
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+/* Confetti button */
+.actions {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.btn {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  font-size: 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,77,109,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px rgba(255,77,109,0.45);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #bbb;
+  font-size: 13px;
+}
+
+/* Confetti canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .countdown .box { min-width: 60px; padding: 12px 8px; }
+  .countdown .box .num { font-size: 28px; }
+  .hero { padding-top: 30px; }
+  .hero .cake { font-size: 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating decorations -->
+<div class="floats" id="floats"></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="cake">🎂</div>
+    <h1>张瑜，生日快乐！</h1>
+    <p class="subtitle">你是世界上最可爱的人 💕</p>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-section">
+    <h2>⏰ 距离你的生日还有</h2>
+    <div class="countdown" id="countdown">
+      <div class="box"><div class="num" id="cd-days">00</div><div class="label">天</div></div>
+      <div class="box"><div class="num" id="cd-hours">00</div><div class="label">时</div></div>
+      <div class="box"><div class="num" id="cd-mins">00</div><div class="label">分</div></div>
+      <div class="box"><div class="num" id="cd-secs">00</div><div class="label">秒</div></div>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery-section">
+    <h2>📸 最美的你</h2>
+    <div class="gallery" id="gallery">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <div class="placeholder">
+            <span class="icon">📷</span>
+            <span>点击这里换成老婆的照片</span>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="placeholder">
+            <span class="icon">🌸</span>
+            <span>再放一张美照</span>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="placeholder">
+            <span class="icon">💑</span>
+            <span>放一张你们的合照</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <p class="gallery-hint">💡 左右滑动切换照片 / 替换 src/</p>
+  </div>
+
+  <!-- Wishes -->
+  <div class="wishes">
+    <h2>💌 想对你说</h2>
+    <div class="message">
+      <p>亲爱的<span class="highlight">张瑜</span>：</p>
+      <br>
+      <p>又到你的生日啦！🎉</p>
+      <br>
+      <p>认识你是我这辈子最幸运的事。谢谢你一直陪在我身边，包容我的小毛病，给我无限的温暖和爱。</p>
+      <br>
+      <p>新的一岁，愿你每天都开开心心、健健康康，永远像现在这样美丽灿烂 ✨</p>
+      <br>
+      <p>不管过去多少年，你永远是我心里最亮的那颗星。</p>
+      <br>
+      <p style="text-align:right">永远爱你的<br><span class="highlight">李浩哲</span> 💝</p>
+    </div>
+  </div>
+
+  <!-- Button -->
+  <div class="actions">
+    <button class="btn" id="surprise-btn">🎊 点我有惊喜</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Made with 💖 by 李浩哲 · 2026
+  </div>
+
+</div>
+
+<script>
+(() => {
+  // ── Floating decorations ──
+  const floats = document.getElementById('floats');
+  const emojis = ['❤️','🌸','⭐','🎀','🍰','💕','🎈','🎁','🧸','✨','💖','🌷','🎵','🍬'];
+  for (let i = 0; i < 30; i++) {
+    const span = document.createElement('span');
+    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.fontSize = (16 + Math.random() * 28) + 'px';
+    span.style.animationDuration = (8 + Math.random() * 12) + 's';
+    span.style.animationDelay = Math.random() * 10 + 's';
+    floats.appendChild(span);
+  }
+
+  // ── Countdown ──
+  const birthday = new Date('2026-05-28T00:00:00');
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMins = document.getElementById('cd-mins');
+  const cdSecs = document.getElementById('cd-secs');
+
+  function updateCountdown() {
+    const now = new Date();
+    let diff = birthday - now;
+
+    if (diff <= 0) {
+      // It's the birthday! Show celebration message
+      cdDays.textContent = '🎉';
+      cdHours.textContent = '生';
+      cdMins.textContent = '日';
+      cdSecs.textContent = '🥳';
+      document.querySelector('.countdown-section h2').textContent = '🎂 今天就是你的生日！';
+      return true;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= d * 1000 * 60 * 60 * 24;
+    const h = Math.floor(diff / (1000 * 60 * 60));
+    diff -= h * 1000 * 60 * 60;
+    const m = Math.floor(diff / (1000 * 60));
+    diff -= m * 1000 * 60;
+    const s = Math.floor(diff / 1000);
+
+    cdDays.textContent = String(d).padStart(2, '0');
+    cdHours.textContent = String(h).padStart(2, '0');
+    cdMins.textContent = String(m).padStart(2, '0');
+    cdSecs.textContent = String(s).padStart(2, '0');
+    return false;
+  }
+
+  updateCountdown();
+  setInterval(() => {
+    const isBirthday = updateCountdown();
+    if (isBirthday) {
+      // Auto-trigger confetti on birthday
+      launchConfetti();
+    }
+  }, 1000);
+
+  // ── Gallery swipe ──
+  const slides = document.getElementById('slides');
+  const dots = document.querySelectorAll('#dots .dot');
+  let currentSlide = 0;
+  let startX = 0;
+  let isDragging = false;
+
+  function goToSlide(index) {
+    currentSlide = ((index % dots.length) + dots.length) % dots.length;
+    slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  }
+
+  const gallery = document.getElementById('gallery');
+  gallery.addEventListener('mousedown', e => { startX = e.clientX; isDragging = true; });
+  gallery.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDragging = true; }, { passive: true });
+  gallery.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 40) goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+  });
+  gallery.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+  });
+
+  // Dot click
+  dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+
+  // ── Confetti ──
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let confettiParticles = [];
+  let animationId = null;
+  let isConfettiActive = false;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  const confettiColors = ['#ff4d6d','#ff758f','#ffd166','#06d6a0','#118ab2','#8338ec','#ff70a6','#ff9770','#70d6ff'];
+
+  function createConfettiParticle() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 8 + 4,
+      color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+      speedY: Math.random() * 3 + 2,
+      speedX: (Math.random() - 0.5) * 3,
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 8,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle',
+      opacity: 1,
+    };
+  }
+
+  function launchConfetti() {
+    confettiParticles = [];
+    for (let i = 0; i < 200; i++) {
+      confettiParticles.push(createConfettiParticle());
+    }
+    if (!isConfettiActive) {
+      isConfettiActive = true;
+      animateConfetti();
+    }
+    // Auto-stop after 6 seconds
+    clearTimeout(window._confettiTimeout);
+    window._confettiTimeout = setTimeout(() => {
+      isConfettiActive = false;
+      confettiParticles = [];
+    }, 6000);
+  }
+
+  function animateConfetti() {
+    if (!isConfettiActive || confettiParticles.length === 0) {
+      isConfettiActive = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiParticles = confettiParticles.filter(p => {
+      p.y += p.speedY;
+      p.x += p.speedX;
+      p.rotation += p.rotationSpeed;
+      p.opacity -= 0.002;
+      if (p.y > canvas.height + 20 || p.opacity <= 0) return false;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = p.color;
+      if (p.shape === 'rect') {
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      return true;
+    });
+    if (confettiParticles.length === 0) {
+      isConfettiActive = false;
+    }
+    requestAnimationFrame(animateConfetti);
+  }
+
+  document.getElementById('surprise-btn').addEventListener('click', () => {
+    launchConfetti();
+    // Add some more fun: make the cake bounce extra
+    const cake = document.querySelector('.cake');
+    cake.style.animation = 'none';
+    cake.offsetHeight;
+    cake.style.animation = 'bounce 0.3s ease 5 alternate';
+    setTimeout(() => { cake.style.animation = 'bounce 1s ease infinite alternate'; }, 1500);
+  });
+
+  // Auto confetti on load once
+  setTimeout(launchConfetti, 800);
+})();
+</script>
+</body>
+</html>
